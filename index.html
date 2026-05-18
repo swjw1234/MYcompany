@@ -67,7 +67,7 @@
     <!-- Navigation -->
     <nav>
         <div class="logo">
-            <i class="fas fa-microchip"></i> ROBOSTAR
+            <i class="fas fa-microchip"></i> ROBOT Works
         </div>
         <!-- Mobile Menu Toggle -->
         <div class="menu-toggle" id="mobile-menu">
@@ -78,10 +78,11 @@
             <li><a href="#products">제품 소개</a></li>
             <li><a href="#solutions">솔루션</a></li>
             <li><a href="#community">커뮤니티</a></li>
+            <li><a href="#competencies">필요한 역량</a></li>
             <li><a href="#company">회사 알림 게시판</a></li>
-            <li><a href="#contact" class="mobile-only btn btn-primary">문의하기</a></li>
+            <li><a href="#company" class="mobile-only btn btn-primary">문의하기</a></li>
         </ul>
-        <a href="#contact" class="desktop-only btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">문의하기</a>
+        <a href="#company" class="desktop-only btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">문의하기</a>
     </nav>
 
     <!-- Hero Section -->
@@ -125,47 +126,44 @@
         <div class="section-header">
             <h2 style="color: var(--bg-dark);">PRODUCT SHOWCASE</h2>
         </div>
-        <div class="product-container">
-            <div class="product-img">
-                <img src="assets/cobot.png" alt="AG-10 S-Series Cobot">
-            </div>
-            <div class="product-info">
-                <span class="product-tag">NEW FLAGSHIP</span>
-                <h3>AG-10 S-Series</h3>
-                <p>AG-10 S-Series는 초정밀 제어 솔루션과 Antigravity의 Physical AI가 결합된 최첨단 협동로봇입니다. 컴팩트한 바디에도 불구하고 뛰어난 가반 하중과 반복
-                    정밀도를 자랑하며, 인간과의 안전한 협업을 보장합니다.</p>
-
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <i class="fas fa-bullseye"></i>
-                        <div>
-                            <strong>초정밀 반복도</strong>
-                            <p style="font-size: 0.8rem; color: #666;">±0.02mm의 정밀도로 미세 공정 완벽 수행</p>
-                        </div>
+        
+        <div class="product-catalog-v2">
+            <!-- Row 1: Cobot -->
+            <div class="product-row">
+                <div class="row-image">
+                    <img src="assets/cobot.png" alt="협동로봇 AG-10 S-Series">
+                </div>
+                <div class="row-text">
+                    <span class="product-tag">COBOT SOLUTION</span>
+                    <h4>협동로봇 AG-10 S-Series & 제조/제어 역량</h4>
+                    <div class="feature-group">
+                        <p><strong><i class="fas fa-check-circle"></i> 제품 특징:</strong> ±0.02mm의 초정밀 반복도와 지능형 충돌 감지 시스템을 탑재한 최첨단 협동로봇 솔루션입니다.</p>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-shield-alt"></i>
-                        <div>
-                            <strong>안전 센서 탑재</strong>
-                            <p style="font-size: 0.8rem; color: #666;">충돌 감지 및 즉각 정지 기능으로 협업 안전성 확보</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-bolt"></i>
-                        <div>
-                            <strong>지능형 모션</strong>
-                            <p style="font-size: 0.8rem; color: #666;">실시간 경로 최적화 및 적응형 제어 알고리즘</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-sync"></i>
-                        <div>
-                            <strong>쉬운 통합</strong>
-                            <p style="font-size: 0.8rem; color: #666;">표준 프로토콜(EtherCAT, ROS2) 완벽 지원</p>
-                        </div>
+                    <div class="feature-group competency">
+                        <p><strong><i class="fas fa-graduation-cap"></i> 연계 역량:</strong> PLC 제어 및 PC 기반 제어 기술을 통해 하드웨어 하단부터 상위 시스템까지 아우르는 정밀 제어 아키텍처 구현이 가능합니다.</p>
                     </div>
                 </div>
+            </div>
 
+            <!-- Row 2: AMR (Reversed) -->
+            <div class="product-row row-reverse">
+                <div class="row-image">
+                    <img src="assets/amr_robot.png" alt="자율 주행 물류 로봇 AMR">
+                </div>
+                <div class="row-text">
+                    <span class="product-tag" style="background: #222; color: var(--primary);">AMR SOLUTION</span>
+                    <h4>AMR-100 & 관제/ROS 개발 역량</h4>
+                    <div class="feature-group">
+                        <p><strong><i class="fas fa-check-circle"></i> 제품 특징:</strong> 3D LiDAR 기반 자율 주행 및 실시간 장애물 회피 시스템을 갖춘 스마트 물류 운송 로봇입니다.</p>
+                    </div>
+                    <div class="feature-group competency">
+                        <p><strong><i class="fas fa-graduation-cap"></i> 연계 역량:</strong> ROS 프로그래밍 및 인공지능 응용 기술을 활용하여 로봇 모니터링 대시보드 및 군집 관리 시스템을 구현할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Application Section -->
+            <div class="application-section">
                 <h4>활용 분야 (Applications)</h4>
                 <div class="app-grid">
                     <div class="app-card">전자 부품 조립</div>
@@ -193,8 +191,27 @@
                     </div>
                 </div>
             </div>
-            <div class="hrc-img-container">
-                <img src="assets/solutions_hrc.png" alt="Human-Robot Collaboration">
+            <div class="hrc-img-container" style="width: 260px; height: 260px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; border-radius: var(--radius);">
+                <img src="assets/solutions_hrc.png" alt="Human-Robot Collaboration" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+
+        <!-- AMR Solution Row -->
+        <div class="hrc-container" style="margin-top: 80px; flex-direction: row-reverse;">
+            <div class="hrc-text" style="text-align: right;">
+                <h2>자율주행 물류 솔루션<br>(Autonomous Logistics)</h2>
+                <p>복잡한 물류 센터 내에서 자율적으로 경로를 탐색하고 화물을 이송하는 스마트 물류 로봇 솔루션을 제공합니다.</p>
+                <p>AI 기반의 환경 인지와 3D LiDAR 센서를 통해 실시간 장애물 회피 및 최적의 이송 경로를 보장합니다.</p>
+                <div class="feature-item" style="color: var(--primary); justify-content: flex-end;">
+                    <div style="text-align: right; margin-right: 15px;">
+                        <strong>지능형 경로 최적화</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">실시간 환경 지도를 기반으로 안전하고 효율적인 이송 수행</p>
+                    </div>
+                    <i class="fas fa-route"></i>
+                </div>
+            </div>
+            <div class="hrc-img-container" style="width: 260px; height: 260px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; border-radius: var(--radius);">
+                <img src="assets/amr_solution.png" alt="AMR Solution" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
         </div>
     </section>
@@ -262,6 +279,36 @@
         </div>
     </section>
 
+    <!-- Competencies Section -->
+    <section id="competencies" class="competencies-section">
+        <div class="section-header">
+            <h2>필요한 역량 (COMPETENCIES)</h2>
+            <p style="margin-top: 15px; font-weight: 600; color: var(--primary);">"하드웨어 하단 제어부터 상위 관제 웹/윈도우 프로그램까지 아우르는 융합형 로봇 SW 인재"</p>
+        </div>
+        <div class="competency-container">
+            <div class="competency-image" style="margin-bottom: 40px; text-align: center;">
+                <img src="assets/competencies.png" alt="Robot Development Ecosystem" style="width: 400px; height: 300px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 0 50px rgba(125, 249, 255, 0.2);">
+            </div>
+            <div class="competency-grid">
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>제조 로봇 제어 역량</h3>
+                    <p>PLC제어 및 PC기반제어 과목을 통해 산업용 자동화 설비 연동 프로세스 이해</p>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-robot"></i></div>
+                    <h3>자율주행 로봇(AMR) 개발 역량</h3>
+                    <p>ROS프로그래밍 및 모터/센서 제어, 인공지능 응용 기술 접목 능력 보유</p>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>상위 솔루션 개발 역량</h3>
+                    <p>웹프로그래밍 및 윈도우프로그래밍 역량을 바탕으로 로봇 모니터링 및 대시보드 시스템 구현 가능</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Company Section (Notice Board) -->
     <section id="company">
         <div class="section-header">
@@ -317,7 +364,7 @@
     <!-- Footer -->
     <footer style="padding: 50px 10%; background: #000; border-top: 1px solid var(--border); text-align: center;">
         <div class="logo" style="justify-content: center; margin-bottom: 20px;">
-            <i class="fas fa-microchip"></i> ROBOSTAR
+            <i class="fas fa-microchip"></i> ROBOT Works
         </div>
         <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; 2024 Antigravity Physical AI Solutions. All
             Rights Reserved.</p>
@@ -548,6 +595,21 @@
                 menuToggle.querySelector('i').classList.add('fa-bars');
                 menuToggle.querySelector('i').classList.remove('fa-times');
             });
+        });
+
+        // Micro-interactions: Scroll Reveal
+        const revealElements = document.querySelectorAll('section, .card, .product-row, .comp-card, .hrc-container');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => {
+            el.classList.add('reveal');
+            revealObserver.observe(el);
         });
     </script>
 </body>
