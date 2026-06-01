@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Physical AI & Cobot Solution</title>
+    <meta name="description"
+        content="Antigravity: Defying Limits with Physical Intelligence. Leading Physical AI & Collaborative Robot Solutions.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <style>
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--primary-glow);
+            z-index: 1000;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="update-toast">
+        <i class="fas fa-bell"></i>
+        <span>New Firmware v2.5 released! <a href="#community">Check details</a></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-microchip"></i> ROBOT Works
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#intelligence">기술 지능</a></li>
+            <li><a href="#products">제품 소개</a></li>
+            <li><a href="#solutions">솔루션</a></li>
+            <li><a href="#community">커뮤니티</a></li>
+            <li><a href="#competencies">필요한 역량</a></li>
+            <li><a href="#company">회사 알림 게시판</a></li>
+            <li><a href="#company" class="mobile-only btn btn-primary">문의하기</a></li>
+        </ul>
+        <a href="#company" class="desktop-only btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">문의하기</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>DEFYING LIMITS</h1>
+        <p>Physical AI 기반의 협동로봇 제어로 미래 제조 환경을 혁신합니다. 우리는 지능형 아키텍처를 통해 인간과 로봇의 완벽한 협업을 구현합니다.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn btn-primary">솔루션 탐색하기</a>
+            <a href="#company" class="btn btn-primary" style="margin-left: 15px;">회사 알림 게시판</a>
+        </div>
+    </header>
+
+    <!-- Intelligence Section -->
+    <section id="intelligence">
+        <div class="section-header">
+            <h2>기술 지능 (INTELLIGENCE)</h2>
+            <p style="color: var(--text-muted);">실시간 데이터 처리를 통한 고도화된 로봇 제어 기술</p>
+        </div>
+        <div class="community-grid">
+            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border);">
+                <i class="fas fa-brain"></i>
+                <h3 style="color: white;">Physical AI Core</h3>
+                <p style="color: var(--text-muted);">환경 변화를 실시간으로 인지하고 대응력 있는 움직임을 생성하는 핵심 알고리즘입니다.</p>
+            </div>
+            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border);">
+                <i class="fas fa-code"></i>
+                <h3 style="color: white;">Control Software</h3>
+                <p style="color: var(--text-muted);">Python 및 C++ 기반의 저지연(Low-latency) 정밀 제어 아키텍처를 제공합니다.</p>
+            </div>
+            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border);">
+                <i class="fas fa-eye"></i>
+                <h3 style="color: white;">Vision System</h3>
+                <p style="color: var(--text-muted);">3D 비전 인식을 통해 복잡한 비정형 작업물도 안정적으로 처리합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="product-showcase">
+        <div class="section-header">
+            <h2 style="color: var(--bg-dark);">PRODUCT SHOWCASE</h2>
+        </div>
+        
+        <div class="product-catalog-v2">
+            <!-- Row 1: Cobot -->
+            <div class="product-row">
+                <div class="row-image">
+                    <img src="assets/cobot.png" alt="협동로봇 AG-10 S-Series">
+                </div>
+                <div class="row-text">
+                    <span class="product-tag">COBOT SOLUTION</span>
+                    <h4>협동로봇 AG-10 S-Series & 제조/제어 역량</h4>
+                    <div class="feature-group">
+                        <p><strong><i class="fas fa-check-circle"></i> 제품 특징:</strong> ±0.02mm의 초정밀 반복도와 지능형 충돌 감지 시스템을 탑재한 최첨단 협동로봇 솔루션입니다.</p>
+                    </div>
+                    <div class="feature-group competency">
+                        <p><strong><i class="fas fa-graduation-cap"></i> 연계 역량:</strong> PLC 제어 및 PC 기반 제어 기술을 통해 하드웨어 하단부터 상위 시스템까지 아우르는 정밀 제어 아키텍처 구현이 가능합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: AMR (Reversed) -->
+            <div class="product-row row-reverse">
+                <div class="row-image">
+                    <img src="assets/amr_robot.png" alt="자율 주행 물류 로봇 AMR">
+                </div>
+                <div class="row-text">
+                    <span class="product-tag">AMR SOLUTION</span>
+                    <h4>AMR-100 & 관제/ROS 개발 역량</h4>
+                    <div class="feature-group">
+                        <p><strong><i class="fas fa-check-circle"></i> 제품 특징:</strong> 3D LiDAR 기반 자율 주행 및 실시간 장애물 회피 시스템을 갖춘 스마트 물류 운송 로봇입니다.</p>
+                    </div>
+                    <div class="feature-group competency">
+                        <p><strong><i class="fas fa-graduation-cap"></i> 연계 역량:</strong> ROS 프로그래밍 및 인공지능 응용 기술을 활용하여 로봇 모니터링 대시보드 및 군집 관리 시스템을 구현할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Application Section -->
+            <div class="application-section">
+                <h4>활용 분야 (Applications)</h4>
+                <div class="app-grid">
+                    <div class="app-card">전자 부품 조립</div>
+                    <div class="app-card">스크류 체결</div>
+                    <div class="app-card">PCB 테스트</div>
+                    <div class="app-card">정밀 픽앤플레이스</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section (HRC) -->
+    <section id="solutions" class="solutions-hrc">
+        <div class="particle-container" id="particle-container"></div>
+        <div class="hrc-container">
+            <div class="hrc-text">
+                <h2>인간-로봇 협업<br>(Human-Robot Collaboration)</h2>
+                <p>안전 펜스 없이 작업자와 나란히 작업하는 부드러운 곡선의 협동로봇(Cobot)을 통해 미래형 제조 환경을 제안합니다.</p>
+                <p>로봇의 관절부에 위치한 브랜드 컬러 LED는 로봇의 상태와 인간과의 거리를 실시간으로 인지하여 안전하고 유연한 협업을 보장합니다.</p>
+                <div class="feature-item" style="color: var(--primary);">
+                    <i class="fas fa-microchip"></i>
+                    <div>
+                        <strong>실시간 데이터 동기화</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">하드웨어와 소프트웨어가 지연 없이 동기화되는 아키텍처</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hrc-img-container" style="width: 260px; height: 260px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; border-radius: var(--radius);">
+                <img src="assets/solutions_hrc.png" alt="Human-Robot Collaboration" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+
+        <!-- AMR Solution Row -->
+        <div class="hrc-container" style="margin-top: 80px; flex-direction: row-reverse;">
+            <div class="hrc-text" style="text-align: right;">
+                <h2>자율주행 물류 솔루션<br>(Autonomous Logistics)</h2>
+                <p>복잡한 물류 센터 내에서 자율적으로 경로를 탐색하고 화물을 이송하는 스마트 물류 로봇 솔루션을 제공합니다.</p>
+                <p>AI 기반의 환경 인지와 3D LiDAR 센서를 통해 실시간 장애물 회피 및 최적의 이송 경로를 보장합니다.</p>
+                <div class="feature-item" style="color: var(--primary); justify-content: flex-end;">
+                    <div style="text-align: right; margin-right: 15px;">
+                        <strong>지능형 경로 최적화</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">실시간 환경 지도를 기반으로 안전하고 효율적인 이송 수행</p>
+                    </div>
+                    <i class="fas fa-route"></i>
+                </div>
+            </div>
+            <div class="hrc-img-container" style="width: 260px; height: 260px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; border-radius: var(--radius);">
+                <img src="assets/amr_solution.png" alt="AMR Solution" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Support Section (Key Feature) -->
+    <section id="community" class="community">
+        <div class="section-header">
+            <h2>커뮤니티 & 고객 지원</h2>
+            <p>고객과의 소통을 통해 기술의 완성도를 높입니다.</p>
+        </div>
+
+        <div class="community-grid">
+            <!-- News & Notice -->
+            <div class="card">
+                <h3><i class="fas fa-newspaper" style="font-size: 1.5rem;"></i> 뉴스 & 공지사항</h3>
+                <div class="news-item">
+                    <span class="news-date">2024.05.10</span>
+                    <p>Antigravity 펌웨어 v2.5 배포 안내</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-date">2024.05.02</span>
+                    <p>인천 R&D 센터 오픈 및 투어 세션 예약 시작</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-date">2024.04.25</span>
+                    <p>Smart Factory Solution 연동 케이스 스터디</p>
+                </div>
+                <a href="#" style="color: var(--primary); font-weight: 600; display: block; margin-top: 15px;">전체 보기
+                    →</a>
+            </div>
+
+            <!-- Technical Support Q&A -->
+            <div class="card">
+                <h3><i class="fas fa-tools" style="font-size: 1.5rem;"></i> 기술 지원 Q&A</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">현장에서 발생하는 기술적 이슈를 전문가와 실시간으로 상담하세요.</p>
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <strong style="font-size: 0.8rem;">최근 문의:</strong>
+                    <p style="font-size: 0.85rem;">PLC-Robot 통신 패킷 드랍 현상 관련 문의</p>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">티켓 생성하기</button>
+            </div>
+
+            <!-- FAQ -->
+            <div class="card">
+                <h3><i class="fas fa-question-circle" style="font-size: 1.5rem;"></i> FAQ</h3>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">
+                            로봇 가반 하중은 어떻게 되나요? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            A 시리즈 기준 최대 10kg, M 시리즈 기준 최대 25kg까지 지원합니다.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">
+                            A/S 보증 기간은? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            기본 2년 무상 보증을 제공하며, 케어 플랜 가입 시 연장 가능합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies Section -->
+    <section id="competencies" class="competencies-section">
+        <div class="section-header">
+            <h2>필요한 역량 (COMPETENCIES)</h2>
+            <p style="margin-top: 15px; font-weight: 600; color: var(--primary);">"하드웨어 하단 제어부터 상위 관제 웹/윈도우 프로그램까지 아우르는 융합형 로봇 SW 인재"</p>
+        </div>
+        <div class="competency-container">
+            <div class="competency-image" style="margin-bottom: 40px; text-align: center;">
+                <img src="assets/competencies.png" alt="Robot Development Ecosystem" style="width: 400px; height: 300px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 0 50px rgba(125, 249, 255, 0.2);">
+            </div>
+            <div class="competency-grid">
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>제조 로봇 제어 역량</h3>
+                    <p>PLC제어 및 PC기반제어 과목을 통해 산업용 자동화 설비 연동 프로세스 이해</p>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-robot"></i></div>
+                    <h3>자율주행 로봇(AMR) 개발 역량</h3>
+                    <p>ROS프로그래밍 및 모터/센서 제어, 인공지능 응용 기술 접목 능력 보유</p>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>상위 솔루션 개발 역량</h3>
+                    <p>웹프로그래밍 및 윈도우프로그래밍 역량을 바탕으로 로봇 모니터링 및 대시보드 시스템 구현 가능</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Section (Notice Board) -->
+    <section id="company">
+        <div class="section-header">
+            <h2>회사 알림 게시판</h2>
+        </div>
+        <div class="contact-container">
+            <div class="info">
+                <h3>Antigravity R&D 센터</h3>
+                <p style="color: var(--text-muted); margin: 15px 0;">인천광역시 송도국제도시 첨단산업 벨트 내 위치</p>
+                <div
+                    style="width: 100%; height: 250px; background: #222; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">
+                    <p style="color: var(--primary);"><i class="fas fa-map-marker-alt"></i> 인터랙티브 지도 보기</p>
+                </div>
+                <div style="margin-top: 20px; font-size: 0.9rem;">
+                    <p><i class="fas fa-phone"></i> +82-032-1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> contact@antigravity.ia</p>
+                </div>
+            </div>
+            <div class="form">
+                <h3>문의 및 게시물 작성</h3>
+                <form id="contact-form">
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="post-author" placeholder="성함" required>
+                    <input type="email" id="post-email" placeholder="이메일 주소" required>
+                    <select id="post-type"
+                        style="padding: 15px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; color: var(--text-muted); width: 100%; margin-bottom: 20px;">
+                        <option>문의 유형 선택</option>
+                        <option>제품 견적 요청</option>
+                        <option>기술 협력 문의</option>
+                        <option>기타 자유 게시</option>
+                    </select>
+                    <textarea id="post-content" placeholder="내용을 입력해주세요" rows="5" required
+                        style="width: 100%; padding: 15px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; color: white; margin-bottom: 20px;"></textarea>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">게시물 등록</button>
+                    <button type="button" id="cancel-btn" class="btn" style="display:none; color: white; border: 1px solid white;">취소</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Interactive Board List -->
+        <div class="board-container">
+            <div class="board-header">
+                <h3>게시물 목록</h3>
+                <div id="ceo-mode-toggle" class="ceo-toggle">CEO 모드: OFF</div>
+            </div>
+            <div id="post-list">
+                <!-- Posts will be rendered here -->
+                <p style="text-align: center; color: #888; padding: 20px;">등록된 게시물이 없습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 50px 10%; background: #000; border-top: 1px solid var(--border); text-align: center;">
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+            <i class="fas fa-microchip"></i> ROBOT Works
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; 2024 Antigravity Physical AI Solutions. All
+            Rights Reserved.</p>
+        <div
+            style="margin-top: 20px; font-size: 1.2rem; display: flex; justify-content: center; gap: 20px; color: var(--text-muted);">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-github"></i>
+            <i class="fab fa-youtube"></i>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion Toggle
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.style.display = "block";
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        // Auto hide toast
+        setTimeout(() => {
+            const toast = document.getElementById('update-toast');
+            if (toast) {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.5s ease';
+            }
+        }, 5000);
+
+        // Firebase configuration (Placeholder - User should replace with their own)
+        const firebaseConfig = {
+            apiKey: "AIzaSy_YOUR_API_KEY",
+            authDomain: "your-project-id.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project-id.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Form submission handling (Create/Update)
+        let isEditMode = false;
+        let ceoMode = false;
+
+        const boardForm = document.getElementById('contact-form');
+        const postList = document.getElementById('post-list');
+        const ceoToggle = document.getElementById('ceo-mode-toggle');
+
+        // Real-time News Date Update
+        function updateNewsDates() {
+            const newsDates = document.querySelectorAll('.news-date');
+            const today = new Date();
+            
+            newsDates.forEach((el, index) => {
+                const date = new Date(today);
+                date.setDate(today.getDate() - (index * 2)); // Offset by 2 days per item
+                
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                
+                el.innerText = `${y}.${m}.${d}`;
+            });
+        }
+
+        function loadPosts() {
+            // Using Firebase onSnapshot for real-time communication
+            db.collection("posts").orderBy("id", "desc").onSnapshot((querySnapshot) => {
+                const posts = [];
+                querySnapshot.forEach((doc) => {
+                    posts.push({ ...doc.data(), firebaseId: doc.id });
+                });
+                renderPosts(posts);
+            });
+        }
+
+        function savePost(post) {
+            if (isEditMode) {
+                const editId = document.getElementById('edit-id').value;
+                db.collection("posts").doc(editId).update(post)
+                    .then(() => {
+                        isEditMode = false;
+                        document.getElementById('submit-btn').innerText = '게시물 등록';
+                        document.getElementById('cancel-btn').style.display = 'none';
+                        boardForm.reset();
+                    })
+                    .catch((error) => console.error("Error updating post: ", error));
+            } else {
+                post.id = Date.now();
+                post.date = new Date().toLocaleString();
+                post.reply = null;
+                db.collection("posts").add(post)
+                    .then(() => {
+                        boardForm.reset();
+                    })
+                    .catch((error) => console.error("Error adding post: ", error));
+            }
+        }
+
+        function renderPosts(posts) {
+            if (posts.length === 0) {
+                postList.innerHTML = '<p style="text-align: center; color: #888; padding: 20px;">등록된 게시물이 없습니다.</p>';
+                return;
+            }
+
+            postList.innerHTML = posts.map(post => `
+                <div class="post-item">
+                    <div class="post-meta">
+                        <span><strong>${post.author}</strong> (${post.type})</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    
+                    ${post.reply ? `
+                        <div class="reply-container">
+                            <div class="reply-header">CEO 답변 <i class="fas fa-check-circle"></i></div>
+                            <div class="reply-content">${post.reply}</div>
+                        </div>
+                    ` : ''}
+
+                    <div class="post-actions" style="margin-top: 15px;">
+                        ${!ceoMode ? `
+                            <button class="btn-small btn-edit" onclick="editPost('${post.firebaseId}')">수정</button>
+                            <button class="btn-small btn-delete" onclick="deletePost('${post.firebaseId}')">삭제</button>
+                        ` : `
+                            <button class="btn-small btn-reply" onclick="replyPost('${post.firebaseId}')">${post.reply ? '답변 수정' : '답변 하기'}</button>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        boardForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const post = {
+                author: document.getElementById('post-author').value,
+                email: document.getElementById('post-email').value,
+                type: document.getElementById('post-type').value,
+                content: document.getElementById('post-content').value
+            };
+            savePost(post);
+        });
+
+        window.deletePost = function(firebaseId) {
+            if (!confirm('정말 삭제하시겠습니까?')) return;
+            db.collection("posts").doc(firebaseId).delete()
+                .catch((error) => console.error("Error removing post: ", error));
+        };
+
+        window.editPost = function(firebaseId) {
+            db.collection("posts").doc(firebaseId).get().then((doc) => {
+                if (doc.exists) {
+                    const post = doc.data();
+                    document.getElementById('post-author').value = post.author;
+                    document.getElementById('post-email').value = post.email;
+                    document.getElementById('post-type').value = post.type;
+                    document.getElementById('post-content').value = post.content;
+                    document.getElementById('edit-id').value = firebaseId;
+                    
+                    isEditMode = true;
+                    document.getElementById('submit-btn').innerText = '게시물 수정 완료';
+                    document.getElementById('cancel-btn').style.display = 'inline-block';
+                    window.location.hash = '#company';
+                }
+            });
+        };
+
+        document.getElementById('cancel-btn').addEventListener('click', () => {
+            isEditMode = false;
+            boardForm.reset();
+            document.getElementById('submit-btn').innerText = '게시물 등록';
+            document.getElementById('cancel-btn').style.display = 'none';
+        });
+
+        ceoToggle.addEventListener('click', () => {
+            ceoMode = !ceoMode;
+            ceoToggle.innerText = `CEO 모드: ${ceoMode ? 'ON' : 'OFF'}`;
+            ceoToggle.classList.toggle('active');
+            loadPosts();
+        });
+
+        window.replyPost = function(firebaseId) {
+            const reply = prompt('CEO 답변을 입력해주세요:');
+            if (reply === null) return;
+            
+            db.collection("posts").doc(firebaseId).update({ reply: reply })
+                .catch((error) => console.error("Error updating reply: ", error));
+        };
+
+        loadPosts();
+        updateNewsDates();
+
+        // Particle Flow Creation
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 3 + 2 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Adjust particle flow on scroll
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(p => {
+                // Slightly speed up on scroll
+                const baseSpeed = parseFloat(p.style.animationDuration);
+                if (scrollPercent > 0.1) {
+                    p.style.animationDuration = (baseSpeed * 0.8) + 's';
+                }
+            });
+        });
+
+        createParticles();
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars');
+            menuToggle.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Micro-interactions: Scroll Reveal
+        const revealElements = document.querySelectorAll('section, .card, .product-row, .comp-card, .hrc-container');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => {
+            el.classList.add('reveal');
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+
+</html>
