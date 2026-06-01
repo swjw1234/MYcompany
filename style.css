@@ -158,12 +158,14 @@ nav {
 .btn-primary {
     background: var(--primary);
     color: var(--bg-dark);
+    transition: var(--transition); /* Transition effect */
+    border: none;
 }
 
 .btn-primary:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 15px 30px var(--primary-glow);
-    filter: brightness(1.1);
+    transform: translateY(-8px); /* Lift-up effect */
+    box-shadow: 0 0 20px var(--primary-glow), 0 0 40px var(--primary-glow); /* Glow effect */
+    filter: brightness(1.2);
 }
 
 /* Section Common */
@@ -395,6 +397,16 @@ textarea:focus {
 
 .row-image img:hover {
     transform: translateY(-5px);
+}
+
+.product-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
 }
 
 .row-text {

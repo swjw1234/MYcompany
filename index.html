@@ -16,6 +16,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
     <style>
         /* Back to Top Button */
         .back-to-top {
@@ -91,8 +94,7 @@
         <p>Physical AI 기반의 협동로봇 제어로 미래 제조 환경을 혁신합니다. 우리는 지능형 아키텍처를 통해 인간과 로봇의 완벽한 협업을 구현합니다.</p>
         <div class="hero-btns">
             <a href="#products" class="btn btn-primary">솔루션 탐색하기</a>
-            <a href="#company" class="btn" style="color: white; border: 1px solid white; margin-left: 15px;">회사 알림
-                게시판</a>
+            <a href="#company" class="btn btn-primary" style="margin-left: 15px;">회사 알림 게시판</a>
         </div>
     </header>
 
@@ -151,7 +153,7 @@
                     <img src="assets/amr_robot.png" alt="자율 주행 물류 로봇 AMR">
                 </div>
                 <div class="row-text">
-                    <span class="product-tag" style="background: #222; color: var(--primary);">AMR SOLUTION</span>
+                    <span class="product-tag">AMR SOLUTION</span>
                     <h4>AMR-100 & 관제/ROS 개발 역량</h4>
                     <div class="feature-group">
                         <p><strong><i class="fas fa-check-circle"></i> 제품 특징:</strong> 3D LiDAR 기반 자율 주행 및 실시간 장애물 회피 시스템을 갖춘 스마트 물류 운송 로봇입니다.</p>
@@ -396,10 +398,26 @@
         // Auto hide toast
         setTimeout(() => {
             const toast = document.getElementById('update-toast');
-            toast.style.opacity = '0';
-            toast.style.transform = 'translateX(100%)';
-            toast.style.transition = 'all 0.5s ease';
+            if (toast) {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.5s ease';
+            }
         }, 5000);
+
+        // Firebase configuration (Placeholder - User should replace with their own)
+        const firebaseConfig = {
+            apiKey: "AIzaSy_YOUR_API_KEY",
+            authDomain: "your-project-id.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project-id.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
 
         // Form submission handling (Create/Update)
         let isEditMode = false;
@@ -409,28 +427,55 @@
         const postList = document.getElementById('post-list');
         const ceoToggle = document.getElementById('ceo-mode-toggle');
 
+        // Real-time News Date Update
+        function updateNewsDates() {
+            const newsDates = document.querySelectorAll('.news-date');
+            const today = new Date();
+            
+            newsDates.forEach((el, index) => {
+                const date = new Date(today);
+                date.setDate(today.getDate() - (index * 2)); // Offset by 2 days per item
+                
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                
+                el.innerText = `${y}.${m}.${d}`;
+            });
+        }
+
         function loadPosts() {
-            const posts = JSON.parse(localStorage.getItem('posts')) || [];
-            renderPosts(posts);
+            // Using Firebase onSnapshot for real-time communication
+            db.collection("posts").orderBy("id", "desc").onSnapshot((querySnapshot) => {
+                const posts = [];
+                querySnapshot.forEach((doc) => {
+                    posts.push({ ...doc.data(), firebaseId: doc.id });
+                });
+                renderPosts(posts);
+            });
         }
 
         function savePost(post) {
-            let posts = JSON.parse(localStorage.getItem('posts')) || [];
             if (isEditMode) {
                 const editId = document.getElementById('edit-id').value;
-                posts = posts.map(p => p.id == editId ? { ...p, ...post } : p);
-                isEditMode = false;
-                document.getElementById('submit-btn').innerText = '게시물 등록';
-                document.getElementById('cancel-btn').style.display = 'none';
+                db.collection("posts").doc(editId).update(post)
+                    .then(() => {
+                        isEditMode = false;
+                        document.getElementById('submit-btn').innerText = '게시물 등록';
+                        document.getElementById('cancel-btn').style.display = 'none';
+                        boardForm.reset();
+                    })
+                    .catch((error) => console.error("Error updating post: ", error));
             } else {
                 post.id = Date.now();
                 post.date = new Date().toLocaleString();
                 post.reply = null;
-                posts.push(post);
+                db.collection("posts").add(post)
+                    .then(() => {
+                        boardForm.reset();
+                    })
+                    .catch((error) => console.error("Error adding post: ", error));
             }
-            localStorage.setItem('posts', JSON.stringify(posts));
-            boardForm.reset();
-            loadPosts();
         }
 
         function renderPosts(posts) {
@@ -456,10 +501,10 @@
 
                     <div class="post-actions" style="margin-top: 15px;">
                         ${!ceoMode ? `
-                            <button class="btn-small btn-edit" onclick="editPost(${post.id})">수정</button>
-                            <button class="btn-small btn-delete" onclick="deletePost(${post.id})">삭제</button>
+                            <button class="btn-small btn-edit" onclick="editPost('${post.firebaseId}')">수정</button>
+                            <button class="btn-small btn-delete" onclick="deletePost('${post.firebaseId}')">삭제</button>
                         ` : `
-                            <button class="btn-small btn-reply" onclick="replyPost(${post.id})">${post.reply ? '답변 수정' : '답변 하기'}</button>
+                            <button class="btn-small btn-reply" onclick="replyPost('${post.firebaseId}')">${post.reply ? '답변 수정' : '답변 하기'}</button>
                         `}
                     </div>
                 </div>
@@ -477,29 +522,28 @@
             savePost(post);
         });
 
-        window.deletePost = function(id) {
+        window.deletePost = function(firebaseId) {
             if (!confirm('정말 삭제하시겠습니까?')) return;
-            let posts = JSON.parse(localStorage.getItem('posts')) || [];
-            posts = posts.filter(p => p.id != id);
-            localStorage.setItem('posts', JSON.stringify(posts));
-            loadPosts();
+            db.collection("posts").doc(firebaseId).delete()
+                .catch((error) => console.error("Error removing post: ", error));
         };
 
-        window.editPost = function(id) {
-            let posts = JSON.parse(localStorage.getItem('posts')) || [];
-            const post = posts.find(p => p.id == id);
-            if (post) {
-                document.getElementById('post-author').value = post.author;
-                document.getElementById('post-email').value = post.email;
-                document.getElementById('post-type').value = post.type;
-                document.getElementById('post-content').value = post.content;
-                document.getElementById('edit-id').value = post.id;
-                
-                isEditMode = true;
-                document.getElementById('submit-btn').innerText = '게시물 수정 완료';
-                document.getElementById('cancel-btn').style.display = 'inline-block';
-                window.location.hash = '#company';
-            }
+        window.editPost = function(firebaseId) {
+            db.collection("posts").doc(firebaseId).get().then((doc) => {
+                if (doc.exists) {
+                    const post = doc.data();
+                    document.getElementById('post-author').value = post.author;
+                    document.getElementById('post-email').value = post.email;
+                    document.getElementById('post-type').value = post.type;
+                    document.getElementById('post-content').value = post.content;
+                    document.getElementById('edit-id').value = firebaseId;
+                    
+                    isEditMode = true;
+                    document.getElementById('submit-btn').innerText = '게시물 수정 완료';
+                    document.getElementById('cancel-btn').style.display = 'inline-block';
+                    window.location.hash = '#company';
+                }
+            });
         };
 
         document.getElementById('cancel-btn').addEventListener('click', () => {
@@ -516,17 +560,16 @@
             loadPosts();
         });
 
-        window.replyPost = function(id) {
+        window.replyPost = function(firebaseId) {
             const reply = prompt('CEO 답변을 입력해주세요:');
             if (reply === null) return;
             
-            let posts = JSON.parse(localStorage.getItem('posts')) || [];
-            posts = posts.map(p => p.id == id ? { ...p, reply: reply } : p);
-            localStorage.setItem('posts', JSON.stringify(posts));
-            loadPosts();
+            db.collection("posts").doc(firebaseId).update({ reply: reply })
+                .catch((error) => console.error("Error updating reply: ", error));
         };
 
         loadPosts();
+        updateNewsDates();
 
         // Particle Flow Creation
         function createParticles() {
